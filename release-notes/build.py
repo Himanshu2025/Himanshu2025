@@ -1,7 +1,7 @@
 """Draw the profile README as release notes, in the portfolio's design system.
 
-Usage: python3 release-notes/build.py            (static panels + activity; activity needs GITHUB_TOKEN)
-       python3 release-notes/build.py --static   (everything except activity)
+Usage: python3 release-notes/build.py            (static panels + live stats from public GitHub pages; no token)
+       python3 release-notes/build.py --static   (everything except the live stats)
 
 Writes release-notes/out/<panel>-light.svg and <panel>-dark.svg, plus README.md at the repo root.
 Standard library only, so the daily GitHub Action needs no install step.
@@ -10,8 +10,8 @@ import base64
 import datetime as dt
 import html
 import json
-import os
 import pathlib
+import re
 import sys
 import urllib.request
 
@@ -120,12 +120,6 @@ def icon(key, x, y, size, color):
     vb = float(ic["viewBox"].split()[2])
     return (f'<g transform="translate({x} {y}) scale({size / vb})" fill="{color}">'
             + "".join(f'<path d="{d}"/>' for d in ic["paths"]) + "</g>")
-
-
-def plus(s, x, y):
-    """Changelog marker: a 20x22 Added Wash square with a bold mono Added Green plus."""
-    s.raw(f'<rect x="{x}" y="{y}" width="20" height="22" fill="{s.t["added_wash"]}"/>')
-    s.text(x + 10, y + 16, "+", 14, 700, "added", mono=True, anchor="middle")
 
 
 def badge(s, x, y, label, size=13):
@@ -357,23 +351,33 @@ def button(theme, label, kind, icon_key=None, icon_color=None):
 
 # ---------------------------------------------------------------- activity (live data)
 
-QUERY = """query($login:String!){user(login:$login){
-  contributionsCollection{totalCommitContributions totalPullRequestContributions
-    contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}
-    commitContributionsByRepository(maxRepositories:10){repository{name isPrivate} contributions{totalCount}}}
-  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
-    nodes{languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}"""
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "release-notes"})
+    return urllib.request.urlopen(req, timeout=60).read().decode()
 
 
-def fetch(token):
-    req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": QUERY, "variables": {"login": P["login"]}}).encode(),
-                                 {"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "release-notes"})
-    data = json.load(urllib.request.urlopen(req, timeout=60))
-    if "errors" in data:
-        raise SystemExit(f"GitHub API error: {data['errors'][0]['message']}")
-    u = data["data"]["user"]
-    cc = u["contributionsCollection"]
-    days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+def parse_calendar(page):
+    """Days from the public contribution graph: each cell has a date, its tooltip has the count."""
+    dates = {}
+    for td in re.findall(r"<td\b[^>]*ContributionCalendar-day[^>]*>", page):
+        d, i = re.search(r'data-date="([\d-]+)"', td), re.search(r'\bid="([^"]+)"', td)
+        if d and i:
+            dates[i.group(1)] = d.group(1)
+    counts = {}
+    for cell_id, label in re.findall(r'<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([^<]*)</tool-tip>', page):
+        m = re.match(r"\s*([\d,]+) contribution", label)
+        if cell_id in dates:
+            counts[dates[cell_id]] = int(m.group(1).replace(",", "")) if m else 0
+    if not counts:
+        raise SystemExit("Could not read the contribution graph; GitHub may have changed its markup.")
+    return [{"date": d, "contributionCount": counts[d]} for d in sorted(counts)]
+
+
+def fetch():
+    """Public data only, no token: the contribution graph page and the public profile.
+    ponytail: the profile call is unauthenticated (60/hour per IP); a rate-limited day just fails and keeps yesterday's panels."""
+    days = parse_calendar(get(f'https://github.com/users/{P["login"]}/contributions'))
+    public = json.loads(get(f'https://api.github.com/users/{P["login"]}'))["public_repos"]
     best = run = 0
     for d in days:
         run = run + 1 if d["contributionCount"] else 0
@@ -384,67 +388,25 @@ def fetch(token):
             cur += 1
         elif d is not days[-1]:  # today without contributions yet does not break the streak
             break
-    langs = {}
-    for r in u["repositories"]["nodes"]:
-        for e in r["languages"]["edges"]:
-            langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
-    total = sum(langs.values()) or 1
-    # Never name private repositories: the local token can see them, the README is public.
-    repos = [(r["repository"]["name"], r["contributions"]["totalCount"]) for r in cc["commitContributionsByRepository"] if not r["repository"]["isPrivate"]]
-    return {"total": cc["contributionCalendar"]["totalContributions"], "days": days, "active": sum(1 for d in days if d["contributionCount"]),
-            "best": best, "current": cur,
-            "repos": repos[:3], "public": u["repositories"]["totalCount"],
-            "langs": [(n, s / total * 100) for n, s in sorted(langs.items(), key=lambda kv: -kv[1])[:4]]}
-
-
-def figure_runs(parts):
-    """Strings wrapped in [] become figures: Release Tag Blue Semibold on Tag Wash."""
-    runs = []
-    for i, part in enumerate(parts.split("[")):
-        if i == 0:
-            runs.append((part, "ink"))
-            continue
-        fig, rest = part.split("]", 1)
-        runs += [(fig, "fig"), (rest, "ink")]
-    return [r for r in runs if r[0]]
+    return {"total": sum(d["contributionCount"] for d in days), "days": days, "active": sum(1 for d in days if d["contributionCount"]),
+            "best": best, "current": cur, "public": public}
 
 
 def activity(theme, d):
     first, last = d["days"][0]["date"], d["days"][-1]["date"]
     fmt = lambda iso: dt.date.fromisoformat(iso).strftime("%b %Y")
-    bullets = []  # totals and streaks live in the hero stats card; these are the details behind them
-    if d["repos"]:
-        named = [f'{name} [{c}]' for name, c in d["repos"]]
-        bullets.append("Most commits to " + (", ".join(named[:-1]) + " and " + named[-1] if len(named) > 1 else named[0]))
-    if d["langs"]:
-        bullets.append("Languages by code size: " + ", ".join(f'{name} [{p:.0f}%]' for name, p in d["langs"]))
-    x0, rw = 200, W - 200
-    lines = [wrap(figure_runs(b), 17, rw - 34, lambda st: 600 if st == "fig" else 400) for b in bullets]
-    body_h = sum(len(l) * 28 + 16 for l in lines)
-    grid_y = 112 + 30 + body_h + 34
+    x0 = 200
+    grid_y = 150
     cell, gap = 12, 3
     weeks = -(-len(d["days"]) // 7)
     h = grid_y + 7 * (cell + gap) + 56
-    s = Svg(theme, h, f'Activity, {fmt(first)} to {fmt(last)}: ' + "; ".join(b.replace("[", "").replace("]", "") for b in bullets))
+    s = Svg(theme, h, f'Activity: contributions from {fmt(first)} to {fmt(last)}, one square per day.')
     t = s.t
     s.heading(46, "Activity", "The last 12 months on GitHub, redrawn every morning")
-    # Changelog row: left column is the period, right column the + bullets.
-    s.text(0, 142 + 6, "12 months", 22, 800, "tag", track=-.02)
-    s.text(0, 170 + 6, f"{fmt(first)} - {fmt(last)}", 14, 400, "soft", mono=True)
-    y = 142
-    for ln_set in lines:
-        plus(s, x0, y - 16)
-        for ln in ln_set:
-            for piece, st, px in ln:
-                if st == "fig":
-                    lead = len(piece) - len(piece.lstrip(" "))
-                    fx = x0 + 34 + px + measure(" " * lead, 17, 600)
-                    s.raw(f'<rect x="{fx - 3:.1f}" y="{y - 17}" width="{measure(piece.strip(), 17, 600) + 6:.1f}" height="23" fill="{t["tag_wash"]}"/>')
-                s.text(x0 + 34 + px, y, piece, 17, 600 if st == "fig" else 400, "tag" if st == "fig" else "ink")
-            y += 28
-        y += 16
+    # Left column: the period, like a changelog entry's version and dates.
+    s.text(0, grid_y + 18, "12 months", 22, 800, "tag", track=-.02)
+    s.text(0, grid_y + 44, f"{fmt(first)} - {fmt(last)}", 14, 400, "soft", mono=True)
     # Contribution lattice: square cells; shipped days in Added Green, empty days in Wash.
-    s.rule(y - 8)
     hexes = [t["added_wash"], t["added"]]
     mix = lambda a, b, k: "#" + "".join(f"{round(int(a[i:i + 2], 16) + (int(b[i:i + 2], 16) - int(a[i:i + 2], 16)) * k):02x}" for i in (1, 3, 5))
     peak = max((x["contributionCount"] for x in d["days"]), default=1) or 1
@@ -466,8 +428,6 @@ def activity(theme, d):
             month_seen = m
             s.text(gx + k * (cell + gap), grid_y - 10, dt.date.fromisoformat(day["date"]).strftime("%b"), 12, 400, "soft", mono=True)
     s.raw("".join(cells))
-    s.text(0, grid_y + 11, "Contributions", 15, 500)
-    s.text(0, grid_y + 33, "one square per day", 14, 400, "soft")
     ly = grid_y + 7 * (cell + gap) + 22
     lx = W - 5 * (cell + 4) - measure("More", 12, 400, mono=True)
     s.text(lx - 10, ly + 10, "Less", 12, 400, "soft", mono=True, anchor="end")
@@ -490,12 +450,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     panels = {}
     has_activity = "--static" not in sys.argv
-    data = None
-    if has_activity:
-        token = os.environ.get("GITHUB_TOKEN")
-        if not token:
-            raise SystemExit("Activity needs GITHUB_TOKEN (or run with --static).")
-        data = fetch(token)
+    data = fetch() if has_activity else None
     for theme in THEMES:
         def save(name, svg):
             (OUT / f"{name}-{theme}.svg").write_text(svg.render())
@@ -530,7 +485,9 @@ def main():
 
 def check():
     assert version("Sep 2026") == "v2026.Q3" and version("Jan 2026") == "v2026.Q1" and version("Dec 2024") == "v2024.Q4"
-    assert figure_runs("[1,583] contributions across [141] days") == [("1,583", "fig"), (" contributions across ", "ink"), ("141", "fig"), (" days", "ink")]
+    page = ('<td data-date="2026-01-01" id="c-0-0" class="ContributionCalendar-day"></td><td data-date="2026-01-02" id="c-0-1" class="ContributionCalendar-day"></td>'
+            '<tool-tip for="c-0-0" class="sr-only">1,204 contributions on January 1st.</tool-tip><tool-tip for="c-0-1">No contributions on January 2nd.</tool-tip>')
+    assert parse_calendar(page) == [{"date": "2026-01-01", "contributionCount": 1204}, {"date": "2026-01-02", "contributionCount": 0}]
     lines = wrap([("aaa bbb ccc", "x")], 10, measure("aaa bbb", 10) + 1, lambda _: 400)
     assert ["".join(p for p, _, _ in ln) for ln in lines] == ["aaa bbb", "ccc"], lines
     print("ok")
