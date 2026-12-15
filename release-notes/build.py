@@ -13,7 +13,6 @@ import json
 import os
 import pathlib
 import sys
-import urllib.parse
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -144,8 +143,8 @@ def hero(theme, d=None):
     v = version(cur["start"])
     label = f'{v}. {P["greeting"]} {cur["role"]} @ {cur["company"]}. Latest release.'
     if d:
-        label += (f' Last 12 months: {d["total"]:,} contributions, {d["prs"]} pull requests ({d["merged"]} merged,'
-                  f' {d["open"]} open for review), {d["active"]} active days.')
+        label += (f' Last 12 months: {d["total"]:,} contributions, {d["active"]} active days,'
+                  f' longest streak {d["best"]} days, current streak {d["current"]} days, {d["public"]} public repos.')
     s = Svg(theme, 560, label)
     t = s.t
     # Version: Black, display size, Release Tag Blue; each glyph rises 16px, staggered 40ms, visible by default.
@@ -247,8 +246,8 @@ def stats_card(s, d, px, pw):
     s.raw(f'<rect x="{ex - 5:.1f}" y="{ey - 5:.1f}" width="10" height="10" fill="{t["tag"]}">'
           f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;.9;1" dur="1.6s"/></rect>')
     s.raw(f'<rect x="{px}" y="296" width="{pw}" height="1" fill="{t["line"]}"/>')
-    rows = [("Contributions", d["total"]), ("Pull requests", d["prs"]), ("Merged", d["merged"]),
-            ("Open for review", d["open"]), ("Active days", d["active"])]
+    rows = [("Contributions", d["total"]), ("Active days", d["active"]), ("Longest streak", d["best"]),
+            ("Current streak", d["current"]), ("Public repos", d["public"])]
     for i, (k, v) in enumerate(rows):
         y = 336 + i * 44
         if i:
@@ -390,31 +389,12 @@ def fetch(token):
         for e in r["languages"]["edges"]:
             langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
     total = sum(langs.values()) or 1
-    # The GraphQL PR count skips private repos (they fold into an anonymous restricted count), so count PRs
-    # with search, which sees every repo the token can read. Only totals are used, never repo names.
-    since = days[0]["date"]
-    def prs(extra=""):
-        q = urllib.parse.quote(f'author:{P["login"]} type:pr created:>={since} {extra}'.strip())
-        r = urllib.request.Request(f"https://api.github.com/search/issues?q={q}&per_page=1",
-                                   headers={"Authorization": f"bearer {token}", "User-Agent": "release-notes"})
-        return json.load(urllib.request.urlopen(r, timeout=60))["total_count"]
     # Never name private repositories: the local token can see them, the README is public.
     repos = [(r["repository"]["name"], r["contributions"]["totalCount"]) for r in cc["commitContributionsByRepository"] if not r["repository"]["isPrivate"]]
     return {"total": cc["contributionCalendar"]["totalContributions"], "days": days, "active": sum(1 for d in days if d["contributionCount"]),
-            **pr_counts(prs), "best": best, "current": cur,
+            "best": best, "current": cur,
             "repos": repos[:3], "public": u["repositories"]["totalCount"],
             "langs": [(n, s / total * 100) for n, s in sorted(langs.items(), key=lambda kv: -kv[1])[:4]]}
-
-
-def pr_counts(prs):
-    """PIN_PRS=1 (the workflow without PROFILE_TOKEN) reuses the counts saved by the last local run,
-    because the built-in token can't see private-repo PRs. Otherwise count live and save them."""
-    saved = HERE / "prs.json"
-    if os.environ.get("PIN_PRS") and saved.exists():
-        return json.loads(saved.read_text())
-    counts = {"prs": prs(), "merged": prs("is:merged"), "open": prs("is:open")}
-    saved.write_text(json.dumps(counts) + "\n")
-    return counts
 
 
 def figure_runs(parts):
@@ -432,9 +412,7 @@ def figure_runs(parts):
 def activity(theme, d):
     first, last = d["days"][0]["date"], d["days"][-1]["date"]
     fmt = lambda iso: dt.date.fromisoformat(iso).strftime("%b %Y")
-    bullets = [  # totals live in the hero stats card; these are the details behind them
-        f'Longest streak of [{d["best"]}] days; current streak [{d["current"]}] ' + ("day" if d["current"] == 1 else "days"),
-    ]
+    bullets = []  # totals and streaks live in the hero stats card; these are the details behind them
     if d["repos"]:
         named = [f'{name} [{c}]' for name, c in d["repos"]]
         bullets.append("Most commits to " + (", ".join(named[:-1]) + " and " + named[-1] if len(named) > 1 else named[0]))
