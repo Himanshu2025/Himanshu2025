@@ -148,25 +148,18 @@ def hero(theme, d=None):
                   f' {d["open"]} open for review), {d["active"]} active days.')
     s = Svg(theme, 560, label)
     t = s.t
-    # The one authored moment, from the portfolio's install loader: the tagline swaps and a 3px bar fills once.
-    s.raw(f'<rect x="0" y="40" width="300" height="1" fill="{t["line"]}"/>'
-          f'<rect x="0" y="39" width="300" height="3" fill="{t["tag"]}"><animate attributeName="width" values="0;300" dur="1s" calcMode="spline" keySplines=".16 1 .3 1" fill="freeze"/></rect>')
-    s.text(0, 24, f"installing himanshu@{v}", 14, 400, "soft", mono=True,
-           extra='><animate attributeName="opacity" values="1;1;0" keyTimes="0;.99;1" dur="1.1s" fill="freeze"/')
-    s.text(0, 24, f"installed himanshu@{v}", 14, 400, "soft", mono=True,
-           extra=' opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.99;1" dur="1.1s"/')
     # Version: Black, display size, Release Tag Blue; each glyph rises 16px, staggered 40ms, visible by default.
     size, track, x = 112, -.04, 0.0
     for i, ch in enumerate(v):
         lag = .04 * i
-        s.text(x, 150, ch, size, 900, "tag",
+        s.text(x, 104, ch, size, 900, "tag",
                extra=f'><animateTransform attributeName="transform" type="translate" values="0 16;0 16;0 0" keyTimes="0;{lag / (lag + .5):.3f};1" dur="{lag + .5:.2f}s" calcMode="spline" keySplines="0 0 1 1;.16 1 .3 1"/>'
                      f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;{lag / (lag + .5):.3f};1" dur="{lag + .5:.2f}s"/')
         x += measure(ch, size, 900) + track * size + (.06 * size if ch == "v" else 0)
-    s.text(0, 222, P["greeting"], 52, 900, track=-.035)
+    s.text(0, 176, P["greeting"], 52, 900, track=-.035)
     # Muted second half: role in Medium Soft Graphite, then the Latest release chip where the line ends.
     role_lines = wrap([(cur["role"], "soft"), (f' @ {cur["company"]}', "soft")], 32, 590, lambda _: 500)
-    y = 266
+    y = 220
     for ln in role_lines:
         s.text(0, y, "".join(p for p, _, _ in ln), 32, 500, "soft", track=-.03)
         y += 38
