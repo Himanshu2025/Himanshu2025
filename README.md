@@ -1,43 +1,19 @@
-## Hi, I'm Himanshu Kulkarni 👋
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/hero-dark.svg"><img src="release-notes/out/hero-light.svg" width="100%" alt="v2026.Q3. Hi, I am Himanshu! Forward Deployed Engineer @ Strattie. Latest release. Last 12 months: 1,583 contributions, 77 pull requests (60 merged, 6 open for review), 141 active days."></picture></p>
 
-**Forward Deployed Engineer @ Flectēre** · Melbourne, AU
+<p><a href="https://himanshukulkarni.com"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/btn-portfolio-dark.svg"><img src="release-notes/out/btn-portfolio-light.svg" width="103" alt="Portfolio"></picture></a>&nbsp;<a href="https://www.linkedin.com/in/himanshu-kulkarni2025/"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/btn-linkedin-dark.svg"><img src="release-notes/out/btn-linkedin-light.svg" width="129" alt="LinkedIn"></picture></a>&nbsp;<a href="https://docs.google.com/document/d/17Er7z2ExW3_guWwEDvZEyi75XlUb_7z5ndmOMtRT37M/edit?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/btn-resume-dark.svg"><img src="release-notes/out/btn-resume-light.svg" width="98" alt="Resume"></picture></a></p>
 
-I'm a Melbourne-based full-stack developer and forward deployed engineer. I take features end to end, from design and database schema to tested, deployed code.
+<p><a href="https://himanshukulkarni.com/#experience"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/releases-dark.svg"><img src="release-notes/out/releases-light.svg" width="100%" alt="Releases: v2026.Q3 Strattie, v2026.Q2 LaunchKey, v2026.Q1 People for Nature, v2025.Q3 Monash, v2024.Q4 Stealth startup, v2023.Q1 Jio"></picture></a></p>
 
-<a href="https://himanshukulkarni.com"><img src="badges/portfolio.svg" alt="Portfolio" height="28" /></a> <a href="https://www.linkedin.com/in/himanshu-kulkarni2025/"><img src="badges/linkedin.svg" alt="LinkedIn" height="28" /></a> <a href="https://x.com/Himanshu_K2025"><img src="badges/x.svg" alt="X" height="28" /></a>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/activity-dark.svg"><img src="release-notes/out/activity-light.svg" width="100%" alt="Activity, Dec 2025 to Dec 2026: Longest streak of 19 days; current streak 2 days; Most commits to my-portfolio02 86, freelance-billingops 24 and loan-app-01- 17; Languages by code size: TypeScript 74%, CSS 8%, JavaScript 7%, Vue 5%"></picture></p>
 
-## 🧩 Dependencies
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/dependencies-dark.svg"><img src="release-notes/out/dependencies-light.svg" width="100%" alt="Dependencies: TypeScript, JavaScript, React, Next.js, TanStack, Node.js, Prisma, PostgreSQL, Snowflake, dbt, FastAPI, GraphQL, Auth0, Supabase, Vercel, AWS, Azure, Docker, Terraform, CI/CD, Playwright, Cursor, Claude Code, Python"></picture></p>
 
-**Frontend**<br/>
-<img src="badges/typescript.svg" alt="TypeScript" height="28" /> <img src="badges/javascript.svg" alt="JavaScript" height="28" /> <img src="badges/react.svg" alt="React" height="28" /> <img src="badges/next-js.svg" alt="Next.js" height="28" /> <img src="badges/tanstack.svg" alt="TanStack" height="28" />
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/projects-dark.svg"><img src="release-notes/out/projects-light.svg" width="100%" alt="Projects. A selection of things I have built. Private repositories are available to share upon request."></picture></p>
 
-**Backend & Data**<br/>
-<img src="badges/node-js.svg" alt="Node.js" height="28" /> <img src="badges/python.svg" alt="Python" height="28" /> <img src="badges/fastapi.svg" alt="FastAPI" height="28" /> <img src="badges/graphql.svg" alt="GraphQL" height="28" /> <img src="badges/prisma.svg" alt="Prisma" height="28" /> <img src="badges/postgresql.svg" alt="PostgreSQL" height="28" /> <img src="badges/snowflake.svg" alt="Snowflake" height="28" /> <img src="badges/dbt.svg" alt="dbt" height="28" /> <img src="badges/supabase.svg" alt="Supabase" height="28" /> <img src="badges/auth0.svg" alt="Auth0" height="28" />
+<p><a href="https://www.crackon.app"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/project-1-dark.svg"><img src="release-notes/out/project-1-light.svg" width="100%" alt="Crack On: AI-Native Problem Discovery. Built and shipped independently: an AI-native platform that surfaces and ranks the real problems Australians are actually complaining about, so founders can validate on evidence instead of hunches. Features an automated pipeline that harvests complaints from Reddit, Hacker News, RSS and ProductReview.com.au, uses an LLM to cluster raw noise into distinct problems, and scores each with a deterministic, reproducible &quot;Itch Score&quot; in code — gated by human review before anything publishes."></picture></a></p>
 
-**Cloud & DevOps**<br/>
-<img src="badges/aws.svg" alt="AWS" height="28" /> <img src="badges/azure.svg" alt="Azure" height="28" /> <img src="badges/vercel.svg" alt="Vercel" height="28" /> <img src="badges/docker.svg" alt="Docker" height="28" /> <img src="badges/terraform.svg" alt="Terraform" height="28" /> <img src="badges/ci-cd.svg" alt="CI/CD" height="28" /> <img src="badges/playwright.svg" alt="Playwright" height="28" />
+<p><a href="https://www.rexfo.app"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/project-2-dark.svg"><img src="release-notes/out/project-2-light.svg" width="100%" alt="Rexfo: SaaS Trading Companion. Built and shipped a full SaaS product independently — a psychology-first trading companion for retail forex traders that intervenes before trades are placed to prevent emotionally-driven losses. Features a split-screen pre-trade checklist with live TradingView chart integration, an AI-powered Strategy Lab with backtesting, and a trade journal with discipline scoring. Integrated Stripe payments and Google OAuth; deployed on Vercel."></picture></a></p>
 
-**AI Tooling**<br/>
-<img src="badges/cursor.svg" alt="Cursor" height="28" /> <img src="badges/claude-code.svg" alt="Claude Code" height="28" />
+<p><a href="https://weathertogether.info"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/project-3-dark.svg"><img src="release-notes/out/project-3-light.svg" width="100%" alt="WeatherTogether: Climate Risk Web App. Built an interactive climate risk web app with Mapbox for geospatial visualization. Delivered the full project in 8 weeks using agile sprints, integrating React frontend with FastAPI backend for a smooth, responsive user experience."></picture></a></p>
 
-## 🛠️ Selected Projects
-
-- **[Crack On](https://www.crackon.app)**: An AI-native platform that surfaces and ranks the real problems Australians complain about, so founders can validate on evidence. An LLM clusters complaints from Reddit, Hacker News, RSS and ProductReview into problems, each scored with a reproducible "Itch Score". *Next.js · TypeScript · Claude · Supabase*
-- **[Rexfo](https://www.rexfo.app)**: A psychology-first trading companion that steps in before trades to prevent emotionally driven losses, with a pre-trade checklist, AI Strategy Lab and trade journal. *Next.js · TypeScript · Supabase · Stripe*
-- **[WeatherTogether](https://weathertogether.info)**: An interactive climate-risk web app with Mapbox geospatial visualisation, shipped in 8 weeks. *React · TypeScript · FastAPI · Mapbox*
-- **[Freelance BillingOps](https://github.com/Himanshu2025/freelance-billingops)**: A billing and operations platform for freelancers with secure auth, rate limiting and PDF invoices. *.NET 10 · ASP.NET Core · EF Core · React*
-- **CloudPose**: A pose-estimation API on Kubernetes that held 95% uptime under load from 100+ concurrent users. *FastAPI · Docker · Kubernetes*
-- **BirdTag**: A serverless wildlife media-tagging platform with automated bird species detection and sub-300ms queries. *AWS Lambda · S3 · DynamoDB*
-
-More on [himanshukulkarni.com](https://himanshukulkarni.com).
-
-## 📊 GitHub Stats
-![](https://github-readme-stats.vercel.app/api?username=Himanshu2025&theme=github_dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://github-readme-streak-stats.herokuapp.com/?user=Himanshu2025&theme=github_dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Himanshu2025&theme=github_dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
-
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=Himanshu2025&theme=radical&no-frame=false&no-bg=false&margin-w=4)
-
----
-[![](https://visitcount.itsvg.in/api?id=Himanshu2025&icon=0&color=0)](https://visitcount.itsvg.in)
+<p><a href="https://github.com/Himanshu2025/freelance-billingops"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/project-4-dark.svg"><img src="release-notes/out/project-4-light.svg" width="100%" alt="Freelance BillingOps: Billing &amp; Operations Platform. Built Freelance BillingOps, a cloud-deployed billing and operations platform for freelancers to manage invoices, clients, and payments in a centralized system. Developed the backend using .NET 10 and ASP.NET Core Web API with Entity Framework Core, implementing secure authentication, rate limiting, and automated database migrations. Integrated Swagger/OpenAPI for API documentation and testing, enabling easier API exploration and developer usability. Implemented PDF invoice generation using QuestPDF and deployed the backend on Render, designing the API to support a modern React-based dashboard frontend."></picture></a></p>

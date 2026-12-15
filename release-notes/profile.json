@@ -1,0 +1,58 @@
+{
+  "login": "Himanshu2025",
+  "name": "Himanshu Kulkarni",
+  "greeting": "Hi, I am Himanshu!",
+  "region": "Melbourne, AU",
+  "bio": [
+    ["I’m a Melbourne-based ", "soft"],
+    ["forward deployed engineer", "strong"],
+    [". I take features end to end, from design and database schema to tested, deployed code.", "soft"]
+  ],
+  "links": {
+    "portfolio": "https://himanshukulkarni.com",
+    "linkedin": "https://www.linkedin.com/in/himanshu-kulkarni2025/",
+    "resume": "https://docs.google.com/document/d/17Er7z2ExW3_guWwEDvZEyi75XlUb_7z5ndmOMtRT37M/edit?usp=sharing"
+  },
+  "experiences": [
+    {"company": "Strattie", "short": "Strattie", "role": "Forward Deployed Engineer", "start": "Sep 2026"},
+    {"company": "LaunchKey Lab", "short": "LaunchKey", "role": "Full-Stack Developer", "start": "Apr 2026"},
+    {"company": "People for Nature", "short": "People for Nature", "role": "Volunteer Frontend Developer", "start": "Jan 2026"},
+    {"company": "Monash University", "short": "Monash", "role": "Full Stack Developer & Project Coordinator", "start": "Jul 2025"},
+    {"company": "AI SaaS Startup (Stealth)", "short": "Stealth startup", "role": "Full Stack Developer", "start": "Nov 2024"},
+    {"company": "Jio Platforms Limited", "short": "Jio", "role": "Assistant Manager (Headend Playout Engineer)", "start": "Feb 2023"}
+  ],
+  "dependencies": [
+    ["TypeScript", "SiTypescript", "#3178C6"], ["JavaScript", "SiJavascript", "#E3B505"], ["React", "SiReact", "#087EA4"],
+    ["Next.js", "SiNextdotjs", "ink"], ["TanStack", "tanstack.png", ""], ["Node.js", "SiNodedotjs", "#5FA04E"],
+    ["Prisma", "SiPrisma", "ink"], ["PostgreSQL", "SiPostgresql", "#4169E1"], ["Snowflake", "SiSnowflake", "#29B5E8"],
+    ["dbt", "SiDbt", "#FF694B"], ["FastAPI", "SiFastapi", "#009688"], ["GraphQL", "SiGraphql", "#E10098"],
+    ["Auth0", "SiAuth0", "#EB5424"], ["Supabase", "SiSupabase", "#3FCF8E"], ["Vercel", "SiVercel", "ink"],
+    ["AWS", "SiAmazonaws", "#FF9900"], ["Azure", "SiMicrosoftazure", "#0078D4"], ["Docker", "SiDocker", "#2496ED"],
+    ["Terraform", "SiTerraform", "#7B42BC"], ["CI/CD", "GoWorkflow", "ink"], ["Playwright", "SiPlaywright", "#2EAD33"],
+    ["Cursor", "cursor", "ink"], ["Claude Code", "claude", "#D97757"], ["Python", "SiPython", "#3776AB"]
+  ],
+  "projects_intro": "A selection of things I have built. Private repositories are available to share upon request.",
+  "projects": [
+    {
+      "title": "Crack On", "subtitle": "AI-Native Problem Discovery",
+      "description": "Built and shipped independently: an AI-native platform that surfaces and ranks the real problems Australians are actually complaining about, so founders can validate on evidence instead of hunches. Features an automated pipeline that harvests complaints from Reddit, Hacker News, RSS and ProductReview.com.au, uses an LLM to cluster raw noise into distinct problems, and scores each with a deterministic, reproducible \"Itch Score\" in code — gated by human review before anything publishes.",
+      "tech": ["Next.js", "TypeScript", "LLM (Claude)", "Supabase"], "live": "https://www.crackon.app"
+    },
+    {
+      "title": "Rexfo", "subtitle": "SaaS Trading Companion",
+      "description": "Built and shipped a full SaaS product independently — a psychology-first trading companion for retail forex traders that intervenes before trades are placed to prevent emotionally-driven losses. Features a split-screen pre-trade checklist with live TradingView chart integration, an AI-powered Strategy Lab with backtesting, and a trade journal with discipline scoring. Integrated Stripe payments and Google OAuth; deployed on Vercel.",
+      "tech": ["Next.js", "TypeScript", "Supabase", "Stripe", "Google OAuth"], "live": "https://www.rexfo.app"
+    },
+    {
+      "title": "WeatherTogether", "subtitle": "Climate Risk Web App",
+      "description": "Built an interactive climate risk web app with Mapbox for geospatial visualization. Delivered the full project in 8 weeks using agile sprints, integrating React frontend with FastAPI backend for a smooth, responsive user experience.",
+      "tech": ["React", "TypeScript", "FastAPI", "Mapbox", "Tailwind CSS"], "live": "https://weathertogether.info", "password": "ie0031"
+    },
+    {
+      "title": "Freelance BillingOps", "subtitle": "Billing & Operations Platform",
+      "description": "Built Freelance BillingOps, a cloud-deployed billing and operations platform for freelancers to manage invoices, clients, and payments in a centralized system. Developed the backend using .NET 10 and ASP.NET Core Web API with Entity Framework Core, implementing secure authentication, rate limiting, and automated database migrations. Integrated Swagger/OpenAPI for API documentation and testing, enabling easier API exploration and developer usability. Implemented PDF invoice generation using QuestPDF and deployed the backend on Render, designing the API to support a modern React-based dashboard frontend.",
+      "tech": [".NET 10", "ASP.NET Core", "Entity Framework Core", "QuestPDF", "Swagger/OpenAPI", "Render", "React"],
+      "source": "https://github.com/Himanshu2025/freelance-billingops"
+    }
+  ]
+}
