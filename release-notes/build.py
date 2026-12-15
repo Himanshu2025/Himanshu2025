@@ -401,9 +401,20 @@ def fetch(token):
     # Never name private repositories: the local token can see them, the README is public.
     repos = [(r["repository"]["name"], r["contributions"]["totalCount"]) for r in cc["commitContributionsByRepository"] if not r["repository"]["isPrivate"]]
     return {"total": cc["contributionCalendar"]["totalContributions"], "days": days, "active": sum(1 for d in days if d["contributionCount"]),
-            "prs": prs(), "merged": prs("is:merged"), "open": prs("is:open"), "best": best, "current": cur,
+            **pr_counts(prs), "best": best, "current": cur,
             "repos": repos[:3], "public": u["repositories"]["totalCount"],
             "langs": [(n, s / total * 100) for n, s in sorted(langs.items(), key=lambda kv: -kv[1])[:4]]}
+
+
+def pr_counts(prs):
+    """PIN_PRS=1 (the workflow without PROFILE_TOKEN) reuses the counts saved by the last local run,
+    because the built-in token can't see private-repo PRs. Otherwise count live and save them."""
+    saved = HERE / "prs.json"
+    if os.environ.get("PIN_PRS") and saved.exists():
+        return json.loads(saved.read_text())
+    counts = {"prs": prs(), "merged": prs("is:merged"), "open": prs("is:open")}
+    saved.write_text(json.dumps(counts) + "\n")
+    return counts
 
 
 def figure_runs(parts):

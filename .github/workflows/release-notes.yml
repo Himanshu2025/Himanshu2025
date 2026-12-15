@@ -18,6 +18,8 @@ jobs:
         env:
           # A read-only personal token sees private-repo PRs; the built-in token only sees public ones.
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Without PROFILE_TOKEN, keep the PR counts from the last local run (release-notes/prs.json).
+          PIN_PRS: ${{ secrets.PROFILE_TOKEN == '' && '1' || '' }}
 
       - name: Commit
         run: |
