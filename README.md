@@ -4,7 +4,7 @@
 
 <p><a href="https://himanshukulkarni.com/#experience"><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/releases-dark.svg"><img src="release-notes/out/releases-light.svg" width="100%" alt="Releases: v2026.Q3 Strattie, v2026.Q2 LaunchKey, v2026.Q1 People for Nature, v2025.Q3 Monash, v2024.Q4 Stealth startup, v2023.Q1 Jio"></picture></a></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/activity-dark.svg"><img src="release-notes/out/activity-light.svg" width="100%" alt="Activity: contributions from Dec 2025 to Dec 2026, one square per day."></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/activity-dark.svg"><img src="release-notes/out/activity-light.svg" width="100%" alt="Activity: contributions from Dec 2025 to Jan 2027, one square per day."></picture></p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="release-notes/out/dependencies-dark.svg"><img src="release-notes/out/dependencies-light.svg" width="100%" alt="Dependencies: TypeScript, JavaScript, React, Next.js, TanStack, Node.js, Prisma, PostgreSQL, Snowflake, dbt, FastAPI, GraphQL, Auth0, Supabase, Vercel, AWS, Azure, Docker, Terraform, CI/CD, Playwright, Cursor, Claude Code, Python"></picture></p>
 
